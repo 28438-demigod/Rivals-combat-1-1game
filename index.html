@@ -601,7 +601,8 @@ function skShades(hx,hy,s,c){g.fillStyle=c||'#0a0a0a';g.fillRect(hx+(s>0?0:-15),
 function skPkmTie(lean,s,t){g.fillStyle=skPat('pkm');g.fillRect(lean-12,-50,24,7);const w=Math.sin(t*7)*3;g.beginPath();g.moveTo(lean-s*10,-48);g.lineTo(lean-s*(20+w),-34);g.lineTo(lean-s*(14+w),-30);g.lineTo(lean-s*7,-44);g.closePath();g.fill();g.beginPath();g.moveTo(lean-s*9,-46);g.lineTo(lean-s*(12-w),-28);g.lineTo(lean-s*(6-w),-28);g.lineTo(lean-s*5,-44);g.closePath();g.fill();g.fillStyle='#b91c1c';g.beginPath();g.arc(lean-s*9,-47,3,0,7);g.fill()}
 const SKINS=[
  // ---- TAE ----
- {id:'tae_c',ch:5,r:0,n:'TAE สีกรมท่า',d:'ชุดสีน้ำเงินกรม ผ้าคาดหัวส้ม',col:'#1e3a8a',band:'#f97316'},
+ {id:'tae_c',ch:5,r:0,n:'TAE ทูโทน',d:'เสื้อแบ่งครึ่งกรมท่า–ส้ม เบอร์ 05 นวมส้ม รองเท้าขาว',col:'#1e3a8a',shorts:'#f97316',belt:'#f8fafc',band:'#f8fafc',shoe:'#f8fafc',glove:['#f97316','#1e3a8a'],
+  tor:(l,s)=>{g.fillStyle='#1e3a8a';g.fillRect(l-11,-82,11,37);g.fillStyle='#f97316';g.fillRect(l,-82,11,37);g.fillStyle='#fff';g.font='bold 9px sans-serif';g.textAlign='center';g.fillText('05',l,-60)}},
  {id:'tae_r',ch:5,r:1,n:'TAE สายยิม',d:'เสื้อกล้ามขาว กางเกงวอร์ม ผ้าคาดหัวกีฬา',col:'#f8fafc',leg:'#111827',shorts:'#111827',belt:'#f97316',band:'#f8fafc',shoe:'#f97316'},
  {id:'tae_e',ch:5,r:2,n:'TAE สตรีทยังโอม',d:'ฮู้ดดี้ดำโอเวอร์ไซซ์ ยีนส์ หมวกแก๊ปกลับหลัง สร้อยทอง',col:'#111827',leg:'denim',shorts:'#1e3a8a',belt:'#111',noBand:1,shoe:'#f8fafc',glove:['#111827','#f97316'],
   tor:(l,s,t)=>{skShirt(l,'#111827','TAE','#f97316',7);g.fillStyle='#f97316';g.fillRect(l-11,-50,22,2);skChain(l,s)},hd:(hx,hy,s)=>skCap(hx,hy,s,'#dc2626','#991b1b',1)},
@@ -609,7 +610,8 @@ const SKINS=[
   tor:(l,s,t)=>{skShirt(l,'#f5f5f4');const cs=['#ec4899','#22d3ee','#facc15','#a3e635'];for(let i=0;i<5;i++){g.fillStyle=cs[i%4];g.beginPath();g.arc(l-7+((i*7)%14),-76+i*6,2.5+(i%2),0,7);g.fill()}g.fillStyle='#111';g.font='bold 6px sans-serif';g.textAlign='center';g.fillText('YO!',l,-58);skChain(l,s,1)},
   hd:(hx,hy,s)=>{skCap(hx,hy,s,'#111','#facc15');g.fillStyle='#facc15';g.fillRect(hx-3,hy-12,6,3);skShades(hx,hy,s)}},
  // ---- REAW ----
- {id:'reaw_c',ch:1,r:0,n:'REAW สีม่วง',d:'ชุดสีม่วงสด ผ้าคาดหัวเหลือง',col:'#7c3aed',band:'#facc15'},
+ {id:'reaw_c',ch:1,r:0,n:'REAW ม่วงสายฟ้า',d:'เสื้อม่วงลายสายฟ้าเหลือง กางเกงดำ นวมและรองเท้าเหลือง',col:'#7c3aed',leg:'#18181b',shorts:'#18181b',belt:'#facc15',band:'#facc15',shoe:'#facc15',glove:['#facc15','#7c3aed'],
+  tor:(l,s)=>{skShirt(l,'#7c3aed');g.fillStyle='#facc15';g.beginPath();g.moveTo(l+3,-80);g.lineTo(l-6,-64);g.lineTo(l,-64);g.lineTo(l-4,-48);g.lineTo(l+7,-68);g.lineTo(l+1,-68);g.lineTo(l+6,-80);g.closePath();g.fill()}},
  {id:'reaw_r',ch:1,r:1,n:'REAW นักบินฝึกหัด',d:'ชุดนักบินสีส้ม แว่นกันลมบนหัว',col:'#ea580c',shorts:'#7c2d12',belt:'#fde68a',noBand:1,shoe:'#44403c',
   hd:(hx,hy,s)=>{g.fillStyle='#78350f';g.beginPath();g.arc(hx,hy-2,13.8,Math.PI*.95,Math.PI*2.05);g.fill();g.fillStyle='#7dd3fc';g.strokeStyle='#44403c';g.lineWidth=2;for(const d of [-5,5]){g.beginPath();g.arc(hx+d,hy-11,4,0,7);g.fill();g.stroke()}}},
  {id:'reaw_e',ch:1,r:2,n:'REAW นักสู้อวกาศ',d:'ชุดอวกาศสีขาว หมวกครอบแก้ว แผงไฟที่หน้าอก',col:'#e5e7eb',shorts:'#94a3b8',belt:'#3b82f6',noBand:1,shoe:'#64748b',glove:['#e5e7eb','#3b82f6'],
@@ -621,7 +623,8 @@ const SKINS=[
   tor:(l,s,t)=>{skShirt(l,'#1e1b4b');const pu=.6+.4*Math.sin(t*5);g.strokeStyle=`rgba(34,211,238,${pu})`;g.lineWidth=1.6;g.beginPath();g.moveTo(l-9,-80);g.lineTo(l,-66);g.lineTo(l+9,-80);g.moveTo(l,-66);g.lineTo(l,-48);g.stroke();g.fillStyle=`rgba(34,211,238,${pu})`;g.beginPath();g.arc(l,-66,3,0,7);g.fill()},
   hd:(hx,hy,s,t)=>{g.fillStyle='#1e1b4b';g.strokeStyle='#22d3ee';g.lineWidth=1.6;g.beginPath();g.arc(hx,hy-1,15,Math.PI*.8,Math.PI*2.2);g.fill();g.stroke();const pu=.6+.4*Math.sin(t*6);g.shadowColor='#22d3ee';g.shadowBlur=8;g.fillStyle=`rgba(34,211,238,${pu})`;g.fillRect(hx+(s>0?-2:-15),hy-6,17,6);g.shadowBlur=0;g.fillStyle='#22d3ee';g.beginPath();g.moveTo(hx-s*6,hy-15);g.lineTo(hx-s*14,hy-26);g.lineTo(hx-s*2,hy-16);g.closePath();g.fill()}},
  // ---- BOSS ----
- {id:'boss_c',ch:6,r:0,n:'BOSS สีแดงเลือดนก',d:'ชุดสีแดงเข้ม ผ้าคาดหัวทอง',col:'#be123c',band:'#facc15'},
+ {id:'boss_c',ch:6,r:0,n:'BOSS แดงดำ',d:'เสื้อแดงคาดแถบดำทแยง กางเกงดำ นวมดำ ผ้าคาดหัวทอง',col:'#be123c',leg:'#111',shorts:'#111',belt:'#be123c',band:'#facc15',shoe:'#be123c',glove:['#111','#be123c'],
+  tor:(l,s)=>{skShirt(l,'#be123c');g.save();g.beginPath();g.rect(l-11,-82,22,37);g.clip();g.strokeStyle='#111';g.lineWidth=6;g.beginPath();g.moveTo(l-14,-84);g.lineTo(l+14,-48);g.stroke();g.strokeStyle='#facc15';g.lineWidth=1.2;g.beginPath();g.moveTo(l-14,-79);g.lineTo(l+14,-43);g.stroke();g.restore()}},
  {id:'boss_r',ch:6,r:1,n:'BOSS ผู้แสวงบุญ',d:'ชุดขาวนวล ผ้าคาดหัวทอง',col:'#f1f5f9',shorts:'#e2e8f0',belt:'#eab308',band:'#eab308',shoe:'#a16207'},
  {id:'boss_e',ch:6,r:2,n:'BOSS เทวดาน้อย',d:'ชุดคลุมขาว เข็มขัดทอง วงแหวนบนหัว ปีกเล็ก',col:'#f8fafc',shorts:'#f8fafc',belt:'#eab308',noBand:1,shoe:'#fde68a',glove:['#f8fafc','#fde68a'],au:'254,240,138',
   bk:(f,s,t)=>skWing(s,t,0),tor:(l,s,t)=>{skShirt(l,'#f8fafc');g.fillStyle='#eab308';g.fillRect(l-11,-52,22,3);g.strokeStyle='#eab308';g.lineWidth=1.2;g.beginPath();g.moveTo(l-6,-82);g.lineTo(l,-74);g.lineTo(l+6,-82);g.stroke()},
@@ -631,7 +634,8 @@ const SKINS=[
   tor:(l,s,t)=>{skShirt(l,'#fefce8');g.fillStyle='#eab308';g.fillRect(l-11,-82,22,5);g.fillRect(l-11,-52,22,4);g.beginPath();g.moveTo(l,-76);g.lineTo(l+5,-68);g.lineTo(l,-60);g.lineTo(l-5,-68);g.closePath();g.fill();g.fillStyle='#38bdf8';g.beginPath();g.arc(l,-68,2,0,7);g.fill()},
   hd:(hx,hy,s,t)=>{g.shadowColor='#fde047';g.shadowBlur=16;g.strokeStyle='#facc15';g.lineWidth=3.5;g.beginPath();g.ellipse(hx,hy-25+Math.sin(t*3)*2,15,5,0,0,7);g.stroke();g.shadowBlur=0;g.fillStyle='#facc15';for(const d of [-1,1]){g.beginPath();g.moveTo(hx+d*12,hy-6);g.lineTo(hx+d*20,hy-14);g.lineTo(hx+d*13,hy-2);g.closePath();g.fill()}}},
  // ---- AOMSIN ----
- {id:'aom_c',ch:8,r:0,n:'AOMSIN สีน้ำตาล',d:'ชุดสีน้ำตาลดิน ผ้าคาดหัวเขียว',col:'#78350f',band:'#16a34a'},
+ {id:'aom_c',ch:8,r:0,n:'AOMSIN เสื้อสะท้อนแสง',d:'เสื้อกั๊กส้มแถบสะท้อนแสงที่กระพริบ กางเกงน้ำเงินเข้ม',col:'#f97316',leg:'#1e293b',shorts:'#1e293b',belt:'#facc15',band:'#facc15',shoe:'#78350f',glove:['#f97316','#1e293b'],
+  tor:(l,s,t)=>{skShirt(l,'#f97316');const sh=.55+.45*Math.max(0,Math.sin(t*3));g.fillStyle=`rgba(226,232,240,${sh})`;g.fillRect(l-11,-72,22,3.5);g.fillRect(l-11,-58,22,3.5);g.fillRect(l-6,-82,3,37);g.fillRect(l+3,-82,3,37)}},
  {id:'aom_r',ch:8,r:1,n:'AOMSIN หนุ่มสวนยาง',d:'เสื้อเทา กางเกงดำ ไฟฉายคาดหัวสำหรับกรีดยาง',col:'#475569',leg:'#1f2937',shorts:'#1f2937',belt:'#16a34a',noBand:1,shoe:'#111',
   hd:(hx,hy,s,t)=>{g.fillStyle='#111';g.fillRect(hx-13,hy-8,26,4);g.fillStyle='#e5e7eb';g.fillRect(hx+(s>0?7:-13),hy-10,6,7);g.fillStyle=`rgba(254,249,195,${.25+.1*Math.sin(t*8)})`;g.beginPath();g.moveTo(hx+s*12,hy-8);g.lineTo(hx+s*48,hy-20);g.lineTo(hx+s*48,hy+6);g.closePath();g.fill()}},
  {id:'aom_e',ch:8,r:2,n:'AOMSIN เทสใต้',d:'เสื้อดำสกรีน “เทสใต้” กางเกงลายทหาร ผ้าขาวม้าโพกเอว',col:'#111',leg:'camo',shorts:'camo',belt:'#111',noBand:1,shoe:'#111',glove:['#e5e7eb','#16a34a'],
