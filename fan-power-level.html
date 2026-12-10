@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivals Combat Fan Power Level</title>
+<meta name="claude:search" content="A fan-made power level page for the Rivals Combat fight organization, rating each fighter from 1 to 100 across 28 attributes like strength, punch, kick, clinch and submission. Pick a fighter to see an overall rating card, a radar chart, per-rule ratings and grouped stat bars, and compare two fighters side by side. Looks like a fight-night stat card from a combat sports video game, dark with red and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE fight-night game stat card, fan made, loud but tidy
+   IDEA the ratings card from a combat sports video game, next to the org's own fight record
+   PICTURE big OVR card with a radar of five skill groups, compare overlay
+   COLOUR black ground, red #d6182a lead, gold #f2b705 for champion / elite, grey for rival
+   TYPE Kanit (display, Thai) + Sarabun (text)
+   LAYOUT laptop: fighter strip, then card (OVR left, radar right), stat groups in 2 cols; phone: stacked */
+:root{color-scheme:dark;--bg:#0b0b0f;--card:#16161d;--card2:#1e1e27;--ink:#f3f3f6;--mut:#9a9aa8;--line:#2a2a35;--red:#d6182a;--gold:#f2b705;--cmp:#8fa3b8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.disp{font-family:Kanit,system-ui,sans-serif}
+header{background:#000;border-bottom:3px solid var(--red);padding:14px max(4vw,16px)}
+.hd{max-width:1240px;margin:0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header b{font:800 22px Kanit,sans-serif;letter-spacing:.06em}
+header b i{font-style:normal;color:var(--red)}
+header span{color:var(--mut);font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 48px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.fb{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px 8px 8px;font:600 15px Kanit,sans-serif;cursor:pointer;min-height:52px}
+.fb:hover{border-color:#444}
+.fb:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fb.on{background:var(--red);border-color:var(--red)}
+.av{width:36px;height:36px;border-radius:50%;background:#2c2c38;display:grid;place-items:center;font:800 14px Kanit,sans-serif}
+.fb.on .av{background:#0006}
+.fb small{display:block;font:400 12px Sarabun,sans-serif;opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.pc{background:linear-gradient(150deg,#2a0a0f,var(--card) 55%);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-content:start}
+.pc.champ{background:linear-gradient(150deg,#3a2a00,var(--card) 55%);border-color:#6b5200}
+.ovr{grid-row:span 3;text-align:center}
+.ovr .big{font-size:clamp(64px,9vw,96px);font-weight:800;line-height:1;color:var(--gold)}
+.ovr small{display:block;color:var(--mut);font-size:13px}
+.pc h2{margin:6px 0 0;font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:800}
+.nick{color:var(--mut);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tg{font:600 12px Kanit,sans-serif;padding:3px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line)}
+.tg.g{background:var(--gold);color:#2b1d00;border-color:var(--gold)}
+.tg.r{background:var(--red);border-color:var(--red)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(5.6em,1fr));gap:8px;margin-top:14px}
+.fact{background:#0006;border-radius:10px;padding:8px 10px}
+.fact b{display:block;font:800 22px Kanit,sans-serif;white-space:nowrap}
+.fact span{font-size:13px;color:var(--mut)}
+.rules{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+.rl{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.rl b{display:block;font:800 24px Kanit,sans-serif}
+.rl span{font-size:12px;color:var(--mut);white-space:nowrap}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;display:flex;flex-direction:column}
+.cmpbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+select{font:16px Sarabun,sans-serif;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-left:auto}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fig{position:relative;flex:1;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Kanit,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grp h3{margin:0 0 8px;font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+.grp h3 span{font-size:22px;color:var(--gold)}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.nm{font-size:15px;line-height:1.2}
+.nm small{display:block;color:var(--mut);font-size:13px}
+.tr{position:relative;height:18px;background:#0008;border-radius:5px;overflow:hidden}
+.br{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--red);transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.br.hi{background:var(--gold)}
+.br.c{top:auto;height:5px;background:var(--cmp)}
+.v{font:800 18px Kanit,sans-serif;text-align:right;white-space:nowrap}
+.v small{display:block;font:600 12px Kanit,sans-serif;color:var(--cmp)}
+.v .up{color:#3ddc84}.v .dn{color:#ff6b61}
+h2.sec{font-size:24px;margin:28px 0 10px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th{font:600 13px Kanit,sans-serif;color:var(--mut);border-top:0;background:#000}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td b{font-family:Kanit,sans-serif}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--card2)}
+td.o{font:800 20px Kanit,sans-serif;color:var(--gold)}
+.note{color:var(--mut);font-size:13px;margin-top:20px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pc{padding:16px;gap:4px 14px}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em}th,td{padding:8px 6px;font-size:13px}.lg{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.br{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hd"><b>RIVALS <i>COMBAT</i></b><span>Fan Power Level · ค่าพลังนักชกโดยแฟนคลับ</span></div></header>
+<main>
+<nav class="strip" id="strip" aria-label="เลือกนักชก"></nav>
+<section class="hero">
+<div class="pc" id="pc"></div>
+<div class="rc">
+<div class="cmpbar"><label for="cmp">เทียบกับ</label><select id="cmp"></select><div class="lg" id="lg"></div></div>
+<div class="fig"><svg id="radar" role="img" aria-label="กราฟเรดาร์ค่าพลัง 5 หมวด"></svg></div>
+</div>
+</section>
+<div class="groups" id="groups"></div>
+<h2 class="sec">อันดับค่าพลัง</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>นักชก</th><th>OVR</th><th>Physical</th><th>Striking</th><th>Fight IQ</th><th>Defense</th><th>Grappling</th><th>สถิติ</th></tr></thead><tbody id="lb"></tbody></table></div>
+<p class="note">ค่าพลังทั้งหมดเป็นตัวอย่างที่เดาจากผลไฟต์ RC1–RC16 ส่วนสถิติชนะ/แพ้และวิธีชนะคำนวณจากผลไฟต์จริง</p>
+</main>
+<script>
+{
+/* ===== DATA: แก้ค่าพลังที่นี่ (1-100) ===== */
+const G=[
+{k:"phys",n:"Physical",th:"ร่างกาย",s:[["str","Strength","แรงตัว"],["agi","Agility","ความคล่องตัว"],["car","Cardio","ความอึด ยืนระยะ"],["chin","Chin","ทนหมัดที่หัว"],["dur","Durability","ทนการโดนสะสม"],["rch","Reach","ช่วงแขน ระยะ"],["rea","Reaction speed","ความไวในการตอบสนอง"]]},
+{k:"strk",n:"Striking",th:"อาวุธ",s:[["pun","Punch","ทักษะหมัด"],["kic","Kick","ทักษะเตะ"],["elb","Elbow","ศอก"],["kne","Knee","เข่า"],["pow","Power","ความหนักของอาวุธ"],["csp","Combat speed","ความเร็วออกอาวุธ"],["acc","Accuracy","ความแม่นยำ"]]},
+{k:"iq",n:"Fight IQ",th:"สไตล์และการอ่านเกม",s:[["pre","Pressure","เดินหน้ากดดัน"],["cou","Counter","สวนกลับ"],["foo","Footwork","ฟุตเวิร์ค"],["fiq","Fight IQ","อ่านเกม ปรับแผน"],["set","Set up","วางจังหวะก่อนออกอาวุธ"]]},
+{k:"def",n:"Defense",th:"การป้องกัน",s:[["hm","Head movement","โยกหลบหัว"],["dfn","Defense","การ์ด บล็อก ถอย"]]},
+{k:"grap",n:"Grappling",th:"ปล้ำและพื้น",s:[["cli","Clinch","ปล้ำคอ วงใน"],["td","Takedown","เทคดาวน์"],["tdd","Takedown defense","กันเทคดาวน์"],["sub","Submission","ท่าล็อก"],["subd","Submission defense","หนีท่าล็อก"],["gc","Ground control","คุมบนพื้น"],["gnp","GnP","ทุบจากด้านบน"]]}];
+const KEYS=G.flatMap(g=>g.s.map(s=>s[0]));
+/* ค่าตามลำดับ: Physical 7 · Striking 7 · Fight IQ 5 · Defense 2 · Grappling 7 */
+const P={
+kan:{n:"Tata Kantapong",nick:"The Superior",style:"All-rounder",v:[82,80,85,84,82,78,86, 88,85,74,78,87,84,86, 86,80,82,92,85, 78,82, 84,86,80,93,82,85,80]},
+man:{n:"Man Sittipol",nick:"Ajarnman",style:"Grappler · Tank",v:[90,62,72,86,90,74,70, 76,70,72,75,83,65,72, 84,62,64,76,68, 60,74, 85,84,82,70,78,90,86]},
+ear:{n:"Earth Chayapol",nick:"White Knight",style:"Kickboxer",v:[72,74,78,72,74,80,72, 74,78,68,70,70,74,76, 68,72,74,72,70, 70,72, 66,58,60,55,48,58,60]},
+reaw:{n:"Reaw Kongkitti",nick:"Devil Monkey",style:"Speed striker",v:[66,86,76,70,74,72,80, 70,72,66,68,68,82,68, 74,66,80,64,64, 76,70, 62,60,52,56,46,54,58]},
+dew:{n:"Dew Peerapat",nick:"The Cobra",style:"Kicker",v:[64,78,74,55,66,78,76, 68,84,64,70,72,78,74, 62,74,76,68,70, 66,64, 60,52,56,54,56,52,54]}};
+/* ผลไฟต์จริงจาก Rivals Combat (RC1–RC16) */
+const FIGHTS=[["Boxing","kan","dew","kan","KO",1],["Boxing","kan","dew","kan","UD",1],["Kickboxing","kan","dew","kan","UD",0],["Kickboxing","man","reaw","man","TKO",1],["MMA","kan","reaw","kan","SUB",1],["Kickboxing","kan","reaw","kan","UD",0],["MMA","kan","reaw","kan","SUB",1],["MMA","kan","man","man","STP",1],["MMA","kan","reaw","kan","SUB",0],["Boxing","kan","man","kan","UD",1],["MMA","kan","ear","kan","SUB",0],["MMA","kan","ear","kan","SUB",0],["Kickboxing","kan","ear","kan","TKO",1],["MMA","kan","ear","kan","SUB",0],["Kickboxing","man","ear","ear","UD",1],["Kickboxing","kan","reaw","kan","TKO",1]];
+const CHAMP={kan:"BW Boxing · Kickboxing",man:"FW Kickboxing · BW MMA",ear:"FW Kickboxing"};
+/* หมวดที่ไม่นับในแต่ละกติกา */
+const GR=["td","tdd","sub","subd","gc","gnp"];
+const RULES=[["Muay Thai",GR],["Kickboxing",["elb","cli",...GR]],["Boxing",["kic","elb","kne","cli",...GR]],["MMA",[]]];
+/* ===== END DATA ===== */
+const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+const val=(id,k)=>P[id].v[KEYS.indexOf(k)];
+const gAvg=(id,g)=>avg(g.s.map(s=>val(id,s[0])));
+const ovr=id=>avg(P[id].v);
+const rOvr=(id,ex)=>avg(KEYS.filter(k=>!ex.includes(k)).map(k=>val(id,k)));
+const rec=id=>{const f=FIGHTS.filter(x=>x[1]==id||x[2]==id),w=f.filter(x=>x[3]==id);return{w:w.length,l:f.length-w.length,ko:w.filter(x=>["KO","TKO","STP"].includes(x[4])).length,sub:w.filter(x=>x[4]=="SUB").length,dec:w.filter(x=>x[4]=="UD").length,tf:f.filter(x=>x[5]).length}};
+const ini=id=>P[id].n.split(" ").map(s=>s[0]).join("");
+const IDS=Object.keys(P).sort((a,b)=>ovr(b)-ovr(a));
+let cur=IDS[0],cmp="";
+const $=i=>document.getElementById(i);
+function strip(){$("strip").innerHTML=IDS.map(id=>`<button class="fb${id==cur?" on":""}" data-id="${id}"><span class="av">${ini(id)}</span><span>${P[id].n.split(" ")[0]}<small>OVR ${ovr(id)}</small></span></button>`).join("")}
+function card(){const r=rec(cur),c=CHAMP[cur],cv=cmp&&P[cmp];
+$("pc").className="pc"+(c&&cur!="man"?" champ":"");
+$("pc").innerHTML=`<div class="ovr"><div class="big">${ovr(cur)}</div><small>OVERALL</small></div>
+<div><h2>${P[cur].n}</h2><div class="nick">“${P[cur].nick}”</div></div>
+<div class="tags"><span class="tg r">${P[cur].style}</span>${c?`<span class="tg${cur=="man"?"":" g"}">${cur=="man"?"อดีตแชมป์":"แชมป์"} ${c}</span>`:""}</div>
+<div></div>
+<div class="facts"><div class="fact"><b>${r.w}-${r.l}</b><span>สถิติ</span></div><div class="fact"><b>${r.ko}</b><span>ชนะ KO/TKO</span></div><div class="fact"><b>${r.sub}</b><span>ชนะท่าล็อก</span></div><div class="fact"><b>${r.dec}</b><span>ชนะคะแนน</span></div><div class="fact"><b>${r.tf}</b><span>ไฟต์ชิงแชมป์</span></div></div>
+<div class="rules">${RULES.map(([n,ex])=>{const a=rOvr(cur,ex),b=cv?rOvr(cmp,ex):null;return `<div class="rl"><b>${a}</b><span>${n}${b!=null?` · ${b}`:""}</span></div>`}).join("")}</div>`;
+$("lg").innerHTML=`<span><i style="background:var(--red)"></i>${P[cur].n.split(" ")[0]}</span>`+(cv?`<span><i style="background:var(--cmp)"></i>${cv.n.split(" ")[0]}</span>`:"")}
+function groups(){$("groups").innerHTML=G.map(g=>{const a=gAvg(cur,g),b=cmp?gAvg(cmp,g):null;
+return `<section class="grp"><h3>${g.n} <small class="nick">${g.th}</small><span>${a}${b!=null?`<small class="nick"> / ${b}</small>`:""}</span></h3>${g.s.map(([k,n,th])=>{const v=val(cur,k),c=cmp?val(cmp,k):null,d=c!=null?v-c:0;
+return `<div class="row"><div class="nm">${n}<small>${th}</small></div><div class="tr"><div class="br${v>=88?" hi":""}" style="width:${v}%"></div>${c!=null?`<div class="br c" style="width:${c}%"></div>`:""}</div><div class="v">${v}${c!=null?`<small class="${d>0?"up":d<0?"dn":""}">${d>0?"+":""}${d}</small>`:""}</div></div>`}).join("")}</section>`}).join("")}
+function lb(){$("lb").innerHTML=IDS.map((id,i)=>{const r=rec(id);return `<tr data-id="${id}"><td>${i+1}</td><td><b>${P[id].n}</b></td><td class="o">${ovr(id)}</td>${G.map(g=>`<td>${gAvg(id,g)}</td>`).join("")}<td>${r.w}-${r.l}</td></tr>`}).join("")}
+function cmpSel(){$("cmp").innerHTML=`<option value="">— ไม่เทียบ —</option>`+IDS.filter(id=>id!=cur).map(id=>`<option value="${id}"${id==cmp?" selected":""}>${P[id].n}</option>`).join("")}
+const s=$("radar");
+function radar(){const W=s.clientWidth,H=s.clientHeight,cx=W/2,cy=H/2+6,R=Math.max(40,Math.min(W/2-70,H/2-34)),n=G.length;
+const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n,r=R*v/100;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+const poly=(id,col,op)=>`<polygon points="${G.map((g,i)=>pt(i,gAvg(id,g)).join(",")).join(" ")}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`;
+let h="";[20,40,60,80,100].forEach(l=>h+=`<polygon points="${G.map((g,i)=>pt(i,l).join(",")).join(" ")}" fill="none" stroke="#ffffff" stroke-opacity="${l==100?.25:.1}"/>`);
+G.forEach((g,i)=>{const[x,y]=pt(i,100);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#fff" stroke-opacity=".1"/>`});
+if(cmp)h+=poly(cmp,"#8fa3b8",.18);
+h+=poly(cur,"#d6182a",.35);
+G.forEach((g,i)=>{const[x,y]=pt(i,100),[lx,ly]=pt(i,118),an=Math.abs(lx-cx)<8?"middle":lx<cx?"end":"start";
+const v=gAvg(cur,g);h+=`<circle cx="${pt(i,v)[0]}" cy="${pt(i,v)[1]}" r="4" fill="#f2b705"/><text x="${lx}" y="${ly+(ly<cy?-2:12)}" text-anchor="${an}">${g.n} ${v}</text>`});
+s.innerHTML=h}
+const ro=new ResizeObserver(radar);ro.observe(s);
+function draw(){strip();cmpSel();card();groups();lb();radar()}
+function pick(id){if(!P[id])return;cur=id;if(cmp==id)cmp="";history.replaceState(null,"","#"+id);draw()}
+$("strip").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
+$("lb").addEventListener("click",e=>{const r=e.target.closest("[data-id]");if(r){pick(r.dataset.id);scrollTo({top:0,behavior:"smooth"})}});
+$("cmp").addEventListener("change",e=>{cmp=e.target.value;card();groups();radar()});
+addEventListener("hashchange",()=>pick(location.hash.slice(1)));
+const h0=location.hash.slice(1);if(P[h0])cur=h0;
+draw();
+}
+</script>
+</body>
+</html>
